@@ -1,0 +1,24 @@
+
+name: My First CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print a message
+        run: echo "GitHub Actions is working!"
+
+      - name: Show current directory
+        run: pwd
+
+      - name: List project files
+        run: ls -la
