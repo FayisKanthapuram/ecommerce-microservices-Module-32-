@@ -1,5 +1,5 @@
 
-name: My First CI Pipeline
+name: Microservices CI
 
 on:
   push:
@@ -7,18 +7,42 @@ on:
       - main
 
 jobs:
-  test:
+  user-service:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Print a message
-        run: echo "GitHub Actions is working!"
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
 
-      - name: Show current directory
-        run: pwd
+      - name: Install dependencies
+        working-directory: ./user-service
+        run: npm ci
 
-      - name: List project files
-        run: ls -la
+      - name: Run tests
+        working-directory: ./user-service
+        run: npm test
+
+  order-service:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: ./order-service
+        run: npm ci
+
+      - name: Run tests
+        working-directory: ./order-service
+        run: npm test
