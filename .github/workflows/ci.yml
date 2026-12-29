@@ -89,5 +89,5 @@ jobs:
             ${{ secrets.DOCKERHUB_USERNAME }}/order-service:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/order-service:${{ github.sha }}
 
-          cache-from: type=gha,scope=order-service
-          cache-to: type=gha,mode=max,scope=order-service
+            cache-from: type=gha,scope=order-service
+            cache-to: type=gha,mode=max,scope=order-service
