@@ -8,7 +8,7 @@ app.use(express.json());
 
 app.get("/orders", (req, res) => {
   res.json({
-    message: "OrderService is running",
+    message: "OrderService v2 is running on AWS EC2",
   });
 });
 
