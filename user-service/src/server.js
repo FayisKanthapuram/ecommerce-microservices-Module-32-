@@ -8,7 +8,7 @@ app.use(express.json());
 
 app.get("/users", (req, res) => {
   res.json({
-    message: "UserService is running",
+    message: "UserService is running successfully",
   });
 });
 
